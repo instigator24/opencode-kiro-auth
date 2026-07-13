@@ -78,9 +78,12 @@ export const MODEL_MAPPING: Record<string, string> = {
   auto: 'auto',
   // Open weight models
   'deepseek-3.2': 'deepseek-3.2',
+  'deepseek-3-2': 'deepseek-3.2', // dot-to-dash alias (OpenCode normalizes dots to dashes in URLs)
   'glm-5': 'glm-5',
   'minimax-m2.5': 'minimax-m2.5',
+  'minimax-m2-5': 'minimax-m2.5', // dot-to-dash alias
   'minimax-m2.1': 'minimax-m2.1',
+  'minimax-m2-1': 'minimax-m2.1', // dot-to-dash alias
   'qwen3-coder-next': 'qwen3-coder-next',
   // Legacy / internal mappings kept for backwards compatibility
   'claude-3-7-sonnet': 'CLAUDE_3_7_SONNET_20250219_V1_0',
