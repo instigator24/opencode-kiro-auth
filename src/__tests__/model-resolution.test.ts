@@ -18,6 +18,13 @@ describe('resolveKiroModel', () => {
     expect(resolveKiroModel('claude-opus-4-8-thinking')).toBe('claude-opus-4.8')
   })
 
+  test('resolves dash-normalized aliases for models with dots (OpenCode URL normalization)', () => {
+    // OpenCode normalizes dots to dashes in URL path segments, so deepseek-3.2 becomes deepseek-3-2
+    expect(resolveKiroModel('deepseek-3-2')).toBe('deepseek-3.2')
+    expect(resolveKiroModel('minimax-m2-5')).toBe('minimax-m2.5')
+    expect(resolveKiroModel('minimax-m2-1')).toBe('minimax-m2.1')
+  })
+
   test('rejects removed qwen3-coder-480b slug', () => {
     expect(() => resolveKiroModel('qwen3-coder-480b')).toThrow(
       'Unsupported model: qwen3-coder-480b'
